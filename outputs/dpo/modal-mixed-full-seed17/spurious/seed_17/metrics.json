@@ -1,0 +1,29 @@
+{
+  "train": {
+    "train_runtime": 15389.2328,
+    "train_samples_per_second": 1.3,
+    "train_steps_per_second": 0.081,
+    "total_flos": 0.0,
+    "train_loss": 0.03118542432326358,
+    "epoch": 1.0
+  },
+  "development": {
+    "eval_loss": 2.987084189953748e-05,
+    "eval_runtime": 250.1226,
+    "eval_samples_per_second": 12.138,
+    "eval_steps_per_second": 6.069,
+    "eval_rewards/chosen": -0.16017717123031616,
+    "eval_rewards/rejected": -11.065299987792969,
+    "eval_rewards/accuracies": 1.0,
+    "eval_rewards/margins": 10.905123710632324,
+    "eval_logps/chosen": -2.9976158142089844,
+    "eval_logps/rejected": -116.5108871459961,
+    "eval_logits/chosen": -0.7269715070724487,
+    "eval_logits/rejected": -1.941572904586792,
+    "epoch": 1.0
+  },
+  "global_step": 1250,
+  "adapter_dir": "spurious/seed_17/adapter",
+  "trainer_dir": "spurious/seed_17/trainer",
+  "loss_history": "spurious/seed_17/loss_history.json"
+}

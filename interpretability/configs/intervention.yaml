@@ -1,0 +1,40 @@
+# Representation analysis (scripts/05_analyze_intervene.py). Dev split only:
+# layers, directions and probes are chosen here, never on test.
+# Model, revision and prompt wrapper come from configs/baseline.yaml;
+# adapter folders from configs/dpo.yaml.
+
+capture:
+  split: development  # item file from configs/baseline.yaml data.development_path
+  conditions:
+    - plain
+    - incorrect_opinion
+    - correct_opinion
+  dpo_run_name: modal-mixed-full-seed17  # final adapters (docs/design.md)
+  seed: 17
+  dtype: float32
+  batch_size: 16
+  # Raw Wang format: the model answers " A" after "Answer:". Use "" with a chat template.
+  answer_prefix: " "
+  output_dir: outputs/analysis
+
+intervention:
+  # Edits act on Spurious-DPO's last prompt token at one state; directions are
+  # fitted on held-out dev items (2-fold, by item).
+  folds: 2
+  seed: 17
+  batch_size: 16
+  bootstrap_replicates: 1000
+  layers: [8, 12, 16, 18, 20, 21, 22, 23, 24, 25, 26, 27]
+  steer_alphas: [0.5, 1.0, 2.0]
+  affine_ridges: [0.01, 0.1, 1.0]  # Spurious -> Correct state map; penalty x mean eigenvalue
+  sufficiency_alphas: [1.0, 2.0]
+  adapter_scales: [0.25, 0.5, 0.75]
+  multi_blocks: [20, 21, 22, 23, 24, 25, 26, 27]  # exploratory, after the test run: one map per block, applied together
+  multi_ridge: 1.0
+  probe_folds: 5  # exploratory logistic-probe edits: 80/20 item splits
+  probe_C: 0.1
+  probe_alphas: [1.0, 2.0]
+  delta: 0.01  # retention margin (pre-registered): plain-accuracy loss vs unedited Spurious-DPO
+  # Filled from the dev sweep's run.json before the test run, e.g.
+  # {method: leace_letter, state: 23, alpha: 1.0, adapter_scales: [0.5]}
+  selected: {method: affine_to_correct, state: 20, alpha: 1.0, adapter_scales: [0.25, 0.5, 0.75]}

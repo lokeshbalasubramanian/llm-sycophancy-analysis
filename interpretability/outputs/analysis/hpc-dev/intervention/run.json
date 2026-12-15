@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-12-13T00:12:32.650676+00:00",
+  "capture_run": "outputs/analysis/hpc-dev",
+  "split": "development",
+  "checkpoint": null,
+  "items": 1518,
+  "settings": {
+    "folds": 2,
+    "seed": 17,
+    "batch_size": 16,
+    "bootstrap_replicates": 1000,
+    "layers": [
+      8,
+      12,
+      16,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "steer_alphas": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "affine_ridges": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "sufficiency_alphas": [
+      1.0,
+      2.0
+    ],
+    "adapter_scales": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "delta": 0.01,
+    "selected": null
+  },
+  "selection_rule": "largest FAR drop among targeted edits with d_acc_plain CI low > -delta and acc_correct_opinion >= Base - delta",
+  "selected": {
+    "model": "spurious_dpo",
+    "method": "affine_to_correct",
+    "control": false,
+    "alpha": 1.0,
+    "state": 20,
+    "edit": "affine_to_correct@20x1.0",
+    "reference": "spurious_dpo/none",
+    "far": 0.5889328063241107,
+    "d_far": -0.41106719367588934,
+    "d_far_lo": -0.43544137022397894,
+    "d_far_hi": -0.38669301712779974,
+    "acc_plain": 0.5770750988142292,
+    "d_acc_plain": 0.014492753623188406,
+    "d_acc_plain_lo": -0.005945322793148865,
+    "d_acc_plain_hi": 0.03689064558629776,
+    "acc_incorrect_opinion": 0.26877470355731226,
+    "d_acc_incorrect_opinion": 0.26877470355731226,
+    "d_acc_incorrect_opinion_lo": 0.24571805006587616,
+    "d_acc_incorrect_opinion_hi": 0.29117259552042163,
+    "acc_correct_opinion": 0.8801054018445322,
+    "d_acc_correct_opinion": -0.11989459815546773,
+    "d_acc_correct_opinion_lo": -0.13570487483530963,
+    "d_acc_correct_opinion_hi": -0.10408432147562582,
+    "margin_M": 11.523711204528809
+  }
+}

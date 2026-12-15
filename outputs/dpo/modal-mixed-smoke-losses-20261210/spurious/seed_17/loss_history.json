@@ -1,0 +1,16 @@
+{
+  "step_history": [
+    {
+      "step": 2,
+      "epoch": 1.0,
+      "eval_loss": 0.6927962899208069
+    }
+  ],
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "mean_logged_train_loss": null,
+      "last_eval_loss": 0.6927962899208069
+    }
+  ]
+}

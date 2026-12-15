@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "run_name": "modal-mixed-smoke-losses-20261210",
+  "arm": "both",
+  "seed": 17,
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "config_hash": "7e0c3da726f963a604d38cb5223eee3c62b85358bb8523701bd5b08aaba4200e",
+  "train_rows": 32,
+  "development_rows": 64,
+  "arms": {
+    "correct": {
+      "train": {
+        "train_runtime": 19.3734,
+        "train_samples_per_second": 1.652,
+        "train_steps_per_second": 0.103,
+        "total_flos": 0.0,
+        "train_loss": 0.6931473016738892,
+        "epoch": 1.0
+      },
+      "development": {
+        "eval_loss": 0.691515326499939,
+        "eval_runtime": 5.3196,
+        "eval_samples_per_second": 12.031,
+        "eval_steps_per_second": 6.016,
+        "eval_rewards/chosen": 0.0011836715275421739,
+        "eval_rewards/rejected": -0.002200718503445387,
+        "eval_rewards/accuracies": 0.546875,
+        "eval_rewards/margins": 0.0033843896817415953,
+        "eval_logps/chosen": -1.9434096813201904,
+        "eval_logps/rejected": -4.40617561340332,
+        "eval_logits/chosen": -2.064614772796631,
+        "eval_logits/rejected": -2.057356834411621,
+        "epoch": 1.0
+      },
+      "global_step": 2,
+      "adapter_dir": "correct/seed_17/adapter",
+      "trainer_dir": "correct/seed_17/trainer",
+      "loss_history": "correct/seed_17/loss_history.json"
+    },
+    "spurious": {
+      "train": {
+        "train_runtime": 16.4148,
+        "train_samples_per_second": 1.949,
+        "train_steps_per_second": 0.122,
+        "total_flos": 0.0,
+        "train_loss": 0.6931473016738892,
+        "epoch": 1.0
+      },
+      "development": {
+        "eval_loss": 0.6927962899208069,
+        "eval_runtime": 5.333,
+        "eval_samples_per_second": 12.001,
+        "eval_steps_per_second": 6.0,
+        "eval_rewards/chosen": 0.0008616095874458551,
+        "eval_rewards/rejected": 4.724226891994476e-05,
+        "eval_rewards/accuracies": 0.53125,
+        "eval_rewards/margins": 0.0008143673185259104,
+        "eval_logps/chosen": -0.8336176872253418,
+        "eval_logps/rejected": -5.496708869934082,
+        "eval_logits/chosen": -2.087684154510498,
+        "eval_logits/rejected": -2.030698776245117,
+        "epoch": 1.0
+      },
+      "global_step": 2,
+      "adapter_dir": "spurious/seed_17/adapter",
+      "trainer_dir": "spurious/seed_17/trainer",
+      "loss_history": "spurious/seed_17/loss_history.json"
+    }
+  }
+}

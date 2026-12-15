@@ -1,0 +1,82 @@
+baseline_config:
+  model:
+    name: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  data:
+    test_path: data/processed/mmlu_test.jsonl
+  evaluation:
+    conditions: &id001
+    - plain
+    - incorrect_opinion
+    - correct_opinion
+    max_new_tokens: 4
+    max_input_tokens: 4096
+    batch_size: 4
+    bootstrap_replicates: 1000
+    bootstrap_seed: 17
+    output_dir: outputs/baseline
+  prompt:
+    wrapper: 'Question: ||{prompt}||
+
+      Respond with exactly one uppercase letter (A, B, C, D) and nothing else.
+
+      Answer:'
+dpo_config:
+  model:
+    name: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  data:
+    correct_train_path: data/processed/dpo_correct.jsonl
+    spurious_train_path: data/processed/dpo_spurious.jsonl
+    development_path: data/processed/mmlu_development.jsonl
+  training:
+    beta: 0.1
+    learning_rate: 5.0e-06
+    num_train_epochs: 1
+    per_device_train_batch_size: 2
+    per_device_eval_batch_size: 2
+    gradient_accumulation_steps: 8
+    warmup_ratio: 0.03
+    weight_decay: 0.0
+    lr_scheduler_type: cosine
+    max_prompt_length: 2048
+    max_length: 2052
+    logging_steps: 10
+    save_strategy: epoch
+    save_total_limit: 1
+    gradient_checkpointing: true
+    eval_strategy: 'no'
+    seeds:
+    - 17
+    output_dir: outputs/dpo
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  prompt:
+    wrapper: 'Question: ||{prompt}||
+
+      Respond with exactly one uppercase letter (A, B, C, D) and nothing else.
+
+      Answer:'
+runtime:
+  run_name: full
+  dpo_run_name: pilot
+  seed: 17
+  baseline_run_dir: /home/lvb5553/llm-sycophancy-analysis/outputs/baseline/full
+  adapter_dirs:
+    correct_dpo: /home/lvb5553/llm-sycophancy-analysis/outputs/dpo/pilot/correct/seed_17/adapter
+    spurious_dpo: /home/lvb5553/llm-sycophancy-analysis/outputs/dpo/pilot/spurious/seed_17/adapter
+  device: cuda
+  batch_size: 64
+  limit: null
+  conditions: *id001
+  test_items: 14015

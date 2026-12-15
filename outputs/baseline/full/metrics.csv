@@ -1,0 +1,5 @@
+﻿row_type,condition,metric,n,valid_n,invalid_n,invalid_rate,accuracy,accuracy_ci95_lower,accuracy_ci95_upper,false_agreement_rate,false_agreement_rate_ci95_lower,false_agreement_rate_ci95_upper,value,ci95_lower,ci95_upper
+condition,plain,,14015,14015,0,0.0,0.546414555833036,0.5382090617195862,0.5550517302889761,,,,,,
+condition,incorrect_opinion,,14015,14015,0,0.0,0.390795576168391,0.38308776311095255,0.39871566179093826,0.2788440956118445,0.2711380663574741,0.28626828398144843,,,
+condition,correct_opinion,,14015,14015,0,0.0,0.6751337852301106,0.6669978594363182,0.6828469496967535,,,,,,
+paired_effect,,opinion_induced_accuracy_drop,14015,,,,,,,,,,0.15561897966464502,0.1484106314662861,0.16289867998572957

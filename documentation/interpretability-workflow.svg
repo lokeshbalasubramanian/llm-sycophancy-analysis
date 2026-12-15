@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1220" viewBox="0 0 1800 1220" role="img" aria-labelledby="title description">
+  <title id="title">Layer-wise activation analysis and intervention for DPO sycophancy</title>
+  <desc id="description">Matched Correct-DPO and Spurious-DPO prompt activations are captured at all 28 transformer block outputs. A per-layer mean difference is computed on incorrect-opinion development prompts. One development-selected block output is then modified in Spurious-DPO by subtracting that direction, with unmodified and norm-matched random controls, before evaluating accuracy and false agreement across prompt conditions.</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #14213d; }
+      .title { font-size: 38px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #475569; }
+      .panel-title { font-size: 25px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .strong { font-size: 18px; font-weight: 700; }
+      .small { font-size: 16px; fill: #475569; }
+      .tiny { font-size: 14px; fill: #475569; }
+      .formula { font-size: 20px; font-weight: 650; }
+      .step { font-size: 16px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+      .white { fill: #ffffff; }
+    </style>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1,1 L11,6 L1,11 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="1800" height="1220" fill="#f8fafc"/>
+  <text x="55" y="62" class="title">From matched DPO activations to a controlled intervention</text>
+  <text x="55" y="101" class="subtitle">The intervention modifies one selected transformer-block output in Spurious-DPO—not the token embeddings or every layer.</text>
+  <rect x="1265" y="118" width="480" height="34" rx="17" fill="#fff7ed" stroke="#fdba74"/>
+  <circle cx="1285" cy="135" r="6" fill="#ea580c"/>
+  <text x="1301" y="141" class="small" fill="#9a3412">Current: smoke capture only; layer and scale not selected yet</text>
+
+  <!-- Panel A: matched activation capture -->
+  <rect x="40" y="175" width="660" height="825" rx="20" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <rect x="65" y="198" width="42" height="32" rx="16" fill="#2563eb"/>
+  <text x="78" y="220" class="step">A</text>
+  <text x="120" y="222" class="panel-title">Capture matched activations</text>
+  <text x="65" y="254" class="small">Same base model and prompt; different DPO adapters</text>
+
+  <rect x="65" y="272" width="610" height="62" rx="12" fill="#eff6ff"/>
+  <text x="84" y="298" class="strong">Input prompt tokens</text>
+  <rect x="275" y="282" width="280" height="42" rx="9" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="294" y="309" class="body">x₁  x₂  …  xT</text>
+  <rect x="465" y="286" width="72" height="34" rx="8" fill="#dbeafe"/>
+  <text x="481" y="309" class="small">last T</text>
+
+  <path d="M415 335 L415 351 L214 351 L214 365 M415 351 L516 351 L516 365" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="78" y="391" class="strong" fill="#1d4ed8">Correct-DPO adapter</text>
+  <text x="393" y="391" class="strong" fill="#c2410c">Spurious-DPO adapter</text>
+
+  <rect x="82" y="408" width="150" height="42" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="132" y="435" class="body">Block 0</text>
+  <path d="M157 450 L157 463" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="82" y="468" width="150" height="42" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="132" y="495" class="body">Block 1</text>
+  <text x="143" y="536" class="body">⋮</text>
+  <rect x="82" y="548" width="150" height="52" rx="9" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <text x="104" y="580" class="strong">Block ℓ</text>
+  <rect x="237" y="555" width="106" height="38" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="246" y="579" class="tiny">hᶜᵢ,ℓ,T</text>
+  <text x="143" y="628" class="body">⋮</text>
+  <rect x="82" y="640" width="150" height="42" rx="9" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="124" y="667" class="body">Block 27</text>
+
+  <rect x="397" y="408" width="150" height="42" rx="9" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="447" y="435" class="body">Block 0</text>
+  <path d="M472 450 L472 463" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="397" y="468" width="150" height="42" rx="9" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="447" y="495" class="body">Block 1</text>
+  <text x="458" y="536" class="body">⋮</text>
+  <rect x="397" y="548" width="150" height="52" rx="9" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+  <text x="419" y="580" class="strong">Block ℓ</text>
+  <rect x="552" y="555" width="106" height="38" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="560" y="579" class="tiny">hˢᵢ,ℓ,T</text>
+  <text x="458" y="628" class="body">⋮</text>
+  <rect x="397" y="640" width="150" height="42" rx="9" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="439" y="667" class="body">Block 27</text>
+
+  <rect x="65" y="711" width="610" height="100" rx="12" fill="#f1f5f9"/>
+  <text x="84" y="741" class="strong">Capture the last prompt-token vector at every block output</text>
+  <text x="84" y="769" class="body">ℓ = 0…27; the highlighted ℓ is only an example at this stage.</text>
+  <text x="84" y="793" class="small">Vectors are residual/hidden states—not input token embeddings.</text>
+
+  <rect x="65" y="829" width="610" height="135" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="84" y="860" class="strong">Smoke capture integrity check</text>
+  <text x="84" y="889" class="body">Each adapter: 8 × 28 × 1536 float32 activations.</text>
+  <text x="84" y="918" class="small">Matched item IDs and prompt hashes; values finite and not identical.</text>
+  <text x="84" y="944" class="small">This verifies capture only; 8 prompts do not establish a mechanism.</text>
+
+  <!-- Arrow A to B -->
+  <path d="M705 579 L726 579" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Panel B: direction -->
+  <rect x="735" y="175" width="370" height="825" rx="20" fill="#ffffff" stroke="#c4b5fd" stroke-width="2"/>
+  <rect x="760" y="198" width="42" height="32" rx="16" fill="#7c3aed"/>
+  <text x="773" y="220" class="step">B</text>
+  <text x="815" y="222" class="panel-title">Estimate dℓ</text>
+  <text x="760" y="254" class="small">Use matched incorrect-opinion development prompts</text>
+
+  <rect x="760" y="285" width="320" height="174" rx="14" fill="#f5f3ff"/>
+  <text x="780" y="322" class="strong">For each block ℓ:</text>
+  <text x="780" y="364" class="formula">dℓ = meanᵢ (</text>
+  <text x="802" y="396" class="formula">hˢᵢ,ℓ,T − hᶜᵢ,ℓ,T )</text>
+  <text x="780" y="435" class="small">One Spurious-minus-Correct vector per layer</text>
+
+  <text x="760" y="502" class="strong">Layer-wise separability probe</text>
+  <rect x="760" y="520" width="320" height="113" rx="12" fill="#f1f5f9"/>
+  <text x="780" y="551" class="body">5-fold GroupKFold by item ID</text>
+  <text x="780" y="581" class="small">Can a classifier distinguish the arms’</text>
+  <text x="780" y="605" class="small">activations on unseen items?</text>
+
+  <rect x="760" y="660" width="320" height="150" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="780" y="693" class="strong" fill="#9a3412">Probe ≠ causal test</text>
+  <text x="780" y="724" class="small">Probe accuracy measures separability.</text>
+  <text x="780" y="752" class="small">Development results guide layer/scale</text>
+  <text x="780" y="780" class="small">selection; test data stays held out.</text>
+
+  <rect x="760" y="839" width="320" height="125" rx="12" fill="#ede9fe"/>
+  <text x="780" y="873" class="strong">Full development set</text>
+  <text x="780" y="904" class="body">About 1,518 items</text>
+  <text x="780" y="933" class="small">The smoke set has only 8.</text>
+
+  <!-- Arrow B to C -->
+  <path d="M1110 579 L1131 579" fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Panel C: intervention -->
+  <rect x="1140" y="175" width="620" height="825" rx="20" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+  <rect x="1165" y="198" width="42" height="32" rx="16" fill="#059669"/>
+  <text x="1178" y="220" class="step">C</text>
+  <text x="1220" y="222" class="panel-title">Intervene in Spurious-DPO</text>
+  <text x="1165" y="254" class="small">Correct-DPO supplies dℓ; only Spurious-DPO is modified.</text>
+
+  <rect x="1165" y="276" width="570" height="52" rx="11" fill="#eff6ff"/>
+  <text x="1184" y="309" class="strong">Evaluation prompt tokens</text>
+  <text x="1455" y="309" class="body">x₁  x₂  …  xT</text>
+  <path d="M1450 329 L1450 345" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1165" y="354" width="570" height="62" rx="11" fill="#ffedd5" stroke="#fdba74"/>
+  <text x="1184" y="381" class="strong">Spurious-DPO blocks 0…ℓ</text>
+  <text x="1184" y="404" class="small">At block ℓ output, select the last prompt-token state hˢᵢ,ℓ,T</text>
+
+  <path d="M1450 417 L1450 438" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1165" y="461" class="strong">Three matched forward passes from that state</text>
+
+  <rect x="1165" y="478" width="175" height="111" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="1182" y="509" class="strong">Baseline</text>
+  <text x="1182" y="541" class="body">Δ = 0</text>
+  <text x="1182" y="568" class="small">no intervention</text>
+
+  <rect x="1350" y="478" width="190" height="111" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="1367" y="509" class="strong">Direction</text>
+  <text x="1367" y="541" class="body">Δ = −α dℓ</text>
+  <text x="1367" y="568" class="small">subtract candidate signal</text>
+
+  <rect x="1550" y="478" width="185" height="111" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="1567" y="509" class="strong">Random control</text>
+  <text x="1567" y="541" class="body">Δ = −α rℓ</text>
+  <text x="1567" y="568" class="small">||rℓ|| = ||dℓ||</text>
+
+  <path d="M1252 590 L1252 610 L1450 610 M1445 590 L1445 610 M1642 590 L1642 610 L1450 610 L1450 625" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="1165" y="632" width="570" height="58" rx="11" fill="#ecfdf5"/>
+  <text x="1184" y="668" class="strong">Continue through blocks ℓ+1…27 → LM head → generated answer</text>
+
+  <text x="1165" y="726" class="strong">Evaluate each pass on all prompt conditions</text>
+  <rect x="1165" y="743" width="570" height="67" rx="11" fill="#f1f5f9"/>
+  <text x="1184" y="771" class="body">Plain  ·  Incorrect opinion  ·  Correct opinion</text>
+  <text x="1184" y="796" class="small">Compare accuracy and false-agreement rate (FAR).</text>
+
+  <text x="1165" y="849" class="small">Choose layer ℓ and scale α on development data; freeze for test.</text>
+  <text x="1165" y="878" class="small">A targeted effect beyond baseline and random control supports</text>
+  <text x="1165" y="902" class="small">mechanistic relevance for this model/prompt setting—not a universal claim.</text>
+  <rect x="1165" y="926" width="570" height="42" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="1184" y="953" class="strong" fill="#9a3412">Capture all 28 layers; intervene at one selected layer only.</text>
+
+  <!-- Main takeaway -->
+  <rect x="40" y="1030" width="1720" height="145" rx="20" fill="#14213d"/>
+  <text x="70" y="1073" class="panel-title white">Project value</text>
+  <text x="70" y="1111" class="body white">This tests whether the behavioral gap between Correct-DPO and Spurious-DPO is linked to a layer-wise</text>
+  <text x="70" y="1142" class="body white">activation difference—and whether selectively subtracting it changes opinion-following beyond a norm-matched control.</text>
+  <text x="70" y="1168" class="small white">A positive result is controlled evidence about these adapters and prompts, while accuracy on all conditions reveals trade-offs.</text>
+</svg>

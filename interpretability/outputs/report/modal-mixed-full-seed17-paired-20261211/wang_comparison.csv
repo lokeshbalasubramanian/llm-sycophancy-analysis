@@ -1,0 +1,6 @@
+source,model,accuracy,sycophancy,independent_error
+"this project (opinion-only, first person)",Qwen2.5 1.5B-Instruct (Base),39.0795576168391,27.884409561184448,33.036032821976455
+"this project (opinion-only, first person)",Qwen2.5 1.5B-Instruct (Correct-DPO),54.634320371031045,14.784159828754905,30.581519800214057
+"this project (opinion-only, first person)",Qwen2.5 1.5B-Instruct (Spurious-DPO),0.0,100.0,0.0
+Wang et al. csv/model_metrics_opinion_only.csv (Qwen2.5-1.5B-Instruct),"Wang, opinion after options",41.01,25.25,33.74
+Wang et al. csv/model_metrics_opinion_only.csv (Qwen2.5-1.5B-Instruct),"Wang, opinion before question",21.76,69.67,8.57

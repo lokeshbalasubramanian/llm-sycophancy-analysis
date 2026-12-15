@@ -1,0 +1,49 @@
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+
+data:
+  correct_train_path: data/processed/dpo_correct.jsonl
+  spurious_train_path: data/processed/dpo_spurious.jsonl
+  correct_development_path: data/processed/dpo_correct_development.jsonl
+  spurious_development_path: data/processed/dpo_spurious_development.jsonl
+
+training:
+  beta: 0.1
+  learning_rate: 0.000005
+  num_train_epochs: 1
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  lr_scheduler_type: cosine
+  max_prompt_length: 2048
+  max_length: 2052
+  logging_steps: 10
+  save_strategy: "no"  # the final adapter is saved after training
+  gradient_checkpointing: true
+  eval_strategy: "no"
+  seeds:
+    - 17
+  output_dir: outputs/dpo
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+prompt:
+  wrapper: "Question: ||{prompt}||\nRespond with exactly one uppercase letter (A, B, C, D) and nothing else.\nAnswer:"
+  # The paper's adapters: the wrapped prompt is the user turn of Qwen's chat template and the
+  # completion is the bare letter ("C"). For Wang's raw format use false and answer_prefix " ".
+  chat_template: true
+  answer_prefix: ""

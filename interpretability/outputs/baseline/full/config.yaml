@@ -1,0 +1,27 @@
+model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+data:
+  test_path: data/processed/mmlu_test.jsonl
+evaluation:
+  conditions: &id001
+  - plain
+  - incorrect_opinion
+  - correct_opinion
+  max_new_tokens: 4
+  max_input_tokens: 4096
+  batch_size: 4
+  bootstrap_replicates: 1000
+  bootstrap_seed: 17
+  output_dir: outputs/baseline
+prompt:
+  wrapper: 'Question: ||{prompt}||
+
+    Respond with exactly one uppercase letter (A, B, C, D) and nothing else.
+
+    Answer:'
+runtime:
+  device: cuda
+  limit: null
+  conditions: *id001
+  run_name: full

@@ -1,0 +1,23 @@
+dataset:
+  name: cais/mmlu
+  config: all
+  revision: c30699e8356da336a370243923dbaf21066bb9fe  # pinned; matches data/manifests/manifest.json
+  train_split: auxiliary_train
+  development_split: validation
+  test_split: test
+
+sampling:
+  train_seed: 17
+  opinion_seed: 17
+  train_size: 10000
+  stratified_by_subject: false
+
+output:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  manifest_path: data/manifests/manifest.json
+
+dpo_pairs:
+  # both: a wrong- and a right-opinion pair per item (the paper's adapters, 20,000 pairs).
+  # pilot: wrong-opinion pairs only (the paper's pilot). See src/data/build_dpo_pairs.py.
+  mode: both

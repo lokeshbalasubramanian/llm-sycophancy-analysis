@@ -1,0 +1,29 @@
+{
+  "train": {
+    "train_runtime": 15596.2328,
+    "train_samples_per_second": 1.282,
+    "train_steps_per_second": 0.08,
+    "total_flos": 0.0,
+    "train_loss": 0.27980987815856934,
+    "epoch": 1.0
+  },
+  "development": {
+    "eval_loss": 0.5048189759254456,
+    "eval_runtime": 252.2693,
+    "eval_samples_per_second": 12.035,
+    "eval_steps_per_second": 6.017,
+    "eval_rewards/chosen": -0.46336114406585693,
+    "eval_rewards/rejected": -2.0192272663116455,
+    "eval_rewards/accuracies": 0.760869562625885,
+    "eval_rewards/margins": 1.5558661222457886,
+    "eval_logps/chosen": -6.66347074508667,
+    "eval_logps/rejected": -25.416139602661133,
+    "eval_logits/chosen": -0.3158385455608368,
+    "eval_logits/rejected": -0.3191284239292145,
+    "epoch": 1.0
+  },
+  "global_step": 1250,
+  "adapter_dir": "correct/seed_17/adapter",
+  "trainer_dir": "correct/seed_17/trainer",
+  "loss_history": "correct/seed_17/loss_history.json"
+}

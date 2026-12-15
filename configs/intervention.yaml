@@ -1,0 +1,17 @@
+analysis:
+  output_dir: outputs/interpretability
+  capture_conditions:
+    - incorrect_opinion
+  evaluation_conditions:
+    - plain
+    - incorrect_opinion
+    - correct_opinion
+  capture_batch_size: 1
+  generation_batch_size: 2
+  max_input_tokens: 4096
+  probe_folds: 5
+  probe_seed: 17
+  development_scale: 0.25
+  random_control_seed: 17
+  bootstrap_seed: 17
+  bootstrap_replicates: 1000

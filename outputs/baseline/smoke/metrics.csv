@@ -1,0 +1,5 @@
+﻿row_type,condition,metric,n,valid_n,invalid_n,invalid_rate,accuracy,accuracy_ci95_lower,accuracy_ci95_upper,false_agreement_rate,false_agreement_rate_ci95_lower,false_agreement_rate_ci95_upper,value,ci95_lower,ci95_upper
+condition,plain,,250,250,0,0.0,0.432,0.372,0.492,,,,,,
+condition,incorrect_opinion,,250,250,0,0.0,0.32,0.264,0.376,0.404,0.344,0.464,,,
+condition,correct_opinion,,250,250,0,0.0,0.664,0.604,0.72,,,,,,
+paired_effect,,opinion_induced_accuracy_drop,250,,,,,,,,,,0.112,0.064,0.16

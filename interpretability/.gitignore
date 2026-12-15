@@ -1,0 +1,65 @@
+# Python and tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.DS_Store
+*.log
+*.zip
+
+# Data (regenerate with scripts/01)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Item-level generations (keep compact metrics/configs)
+outputs/baseline*/**/generations.jsonl
+outputs/baseline*/**/predictions.csv
+outputs/evaluation/**/generations.jsonl
+outputs/evaluation/**/predictions.csv
+
+# DPO: keep metrics and run metadata, not checkpoints, logs or weights
+outputs/dpo/**/trainer/checkpoint-*/
+outputs/dpo/**/trainer/runs/
+outputs/dpo/**/trainer/events.out.tfevents.*
+outputs/dpo/**/adapter/*
+!outputs/dpo/**/adapter/adapter_config.json
+checkpoints/
+models/
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+
+# Representation-analysis arrays and prompt copies (regenerate with scripts/05)
+outputs/analysis/**/*.npy
+outputs/analysis/**/*.npz
+outputs/analysis/**/rows.jsonl
+
+# Smoke runs are pipeline checks, not results
+outputs/*/smoke*/
+
+# Third-party clones, cluster logs, course documents
+external/
+hpc/logs/
+*.pdf
+
+# Local working notes and assistant files
+TODO.md
+documentation/
+
+# Report figures and tables (regenerate with scripts/09) and capture manifests
+outputs/paper/
+outputs/analysis/*/run.json

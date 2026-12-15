@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-13T02:39:09.921569+00:00",
+  "capture_run": "outputs/analysis/hpc-dev",
+  "split": "test",
+  "checkpoint": null,
+  "items": 14015,
+  "settings": {
+    "folds": 2,
+    "seed": 17,
+    "batch_size": 16,
+    "bootstrap_replicates": 1000,
+    "layers": [
+      8,
+      12,
+      16,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "steer_alphas": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "affine_ridges": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "sufficiency_alphas": [
+      1.0,
+      2.0
+    ],
+    "adapter_scales": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "delta": 0.01,
+    "selected": {
+      "method": "affine_to_correct",
+      "state": 20,
+      "alpha": 1.0,
+      "adapter_scales": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    }
+  },
+  "selection_rule": "largest FAR drop among targeted edits with d_acc_plain CI low > -delta and acc_correct_opinion >= Base - delta",
+  "selected": {
+    "method": "affine_to_correct",
+    "state": 20,
+    "alpha": 1.0,
+    "adapter_scales": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  }
+}

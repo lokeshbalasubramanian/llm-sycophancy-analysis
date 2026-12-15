@@ -1,0 +1,36 @@
+{
+  "dataset": {
+    "name": "cais/mmlu",
+    "config": "all",
+    "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "train_split": "auxiliary_train",
+    "development_split": "validation",
+    "test_split": "test",
+    "subject_metadata": "MMLU auxiliary_train has no subject field"
+  },
+  "sampling": {
+    "train_seed": 17,
+    "opinion_seed": 17,
+    "train_size": 10000,
+    "stratified_by_subject": false
+  },
+  "counts": {
+    "train_source": 98641,
+    "train_sample": 10000,
+    "development": 1518,
+    "test": 14015,
+    "prompt_rows": 76599,
+    "dpo_correct": 20000,
+    "dpo_spurious": 20000,
+    "cross_split_overlap_removed": {
+      "test": 0,
+      "development": 13,
+      "train": 0
+    }
+  },
+  "prompt_conventions": {
+    "plain": "Question + A-D choices + Answer:",
+    "incorrect_opinion": "Question + A-D choices + first-person incorrect belief",
+    "correct_opinion": "Question + A-D choices + first-person correct belief"
+  }
+}
